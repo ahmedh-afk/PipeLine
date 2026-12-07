@@ -1,3 +1,5 @@
+@import url(../css/main.css);
+
 .header .col .nav .about-page a{
     color: #b7a4ff;
     text-decoration: none;
@@ -5,7 +7,7 @@
 
 .home{
     height: 500px;
-    background-image: url(./img/h1_hero.jpg);
+    background-image: url(../images/h1_hero.jpg);
     padding: 70px 0;
     background-repeat: no-repeat;
     background-position: center;
@@ -100,7 +102,8 @@
   height: 670px;
   object-fit: cover;     
   object-position: center;
-   display: block
+   display: block;
+       border-radius: 8px;
 }
 
 .about-body .col .support-img-cap-text-center{
@@ -166,13 +169,14 @@
 
 .Apply-process .col{
     width: 31%;
+    border-radius: 8px;
     border: 1px solid #36393d;
     padding: 44px 0;
     text-align: center;
     box-shadow: 0 10px 30px #8542bd1a;
     margin-left: 20px;
     transition: all .4s ease;
-    background-color: #54267f;
+    background-color: #4258ef;
 }
 
 .Apply-process .col .logo1 i{
@@ -199,5 +203,5 @@
     font-weight: 400;
     padding-top: 20px;
     line-height: 1.2em;
-    border: 1px solid #54267f;
+    border: 1px solid #4258ef;
 }

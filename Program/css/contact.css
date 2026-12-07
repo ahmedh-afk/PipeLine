@@ -1,0 +1,246 @@
+@import url(../css/main.css);
+@import url(../css/about.css);
+
+
+.contact{
+    padding: 70px 0;
+}
+
+.contact .row{
+    justify-content: center;
+    align-items: center;
+}
+
+.contact .col{
+    width: 50%;
+    position: relative;
+}
+
+.contact .col .contact-title{
+    text-align: left;
+    margin-bottom:20px ;
+}
+
+.contact .col .contact-title p{
+    padding-bottom: 30px;
+    color: #6d4aff;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.contact .col .contact-title h1{
+    padding-bottom: 30px;
+    color: #faf6ec;
+    font-size: 50px;
+   font-weight: 700;
+    line-height: 1.2;
+}
+
+.contact .col .contact-description p{
+    padding-bottom: 30px;
+    color: #aaa;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.contact .col .contact-description .btn{
+    padding: 14px 40px;
+}
+
+.contact .col .contact-img{
+    position: relative;
+    display: inline-block;   
+}
+
+.contact .col .contact-img img{
+    width: 570px;
+  height: 670px;
+  object-fit: cover;     
+  object-position: center;
+  border-radius: 8px;
+   display: block
+   
+}
+
+.contact .col .support-img-cap-text-center{
+    position: absolute;
+    bottom: 0;
+    left: -50px;
+    background: #2b3fc7;
+    padding: 33px 35px;
+    border-radius: 5px;
+    text-align: center;
+    z-index: 2;
+}
+
+.contact .col .support-img-cap-text-center p{
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2em;
+    color: #faf6ec;
+}
+
+.contact .col .support-img-cap-text-center span{
+    font-size: 16px;
+    font-weight: 500;
+    color: #faf6ec;
+}
+
+.contact .col .contact-img .contact-overlay{
+   position: absolute;
+    inset: 0;                
+    background-color: #000;
+    opacity: .5;
+    z-index: 1;
+}
+
+.contact-body{
+    padding: 70px 0;
+}
+
+.contact-body .col1{
+    flex: 3;
+    padding: 20px;
+    border: 2px solid #1f2123;
+    border-radius: 8px;
+}
+
+.contact-body .col2{
+    flex: 1;
+    padding: 20px;
+    border: 2px solid #1f2123;
+    border-radius: 8px;
+}
+
+.contact-title h2 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #faf6ec;
+    margin-bottom: 25px;
+}
+
+
+.contact-body .row {
+    display: flex;
+    align-items: flex-start;
+    gap: 100px;
+}
+
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 37px;
+}
+
+.contact-form label {
+    grid-column: 1 / -1;
+}
+
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    height: 220px;
+    padding: 12px 27px;
+    border-radius: 8px;
+    border: 1px solid #faf6ec;
+    font-family: inherit;
+    font-size: 16px;
+    color: #000;
+    resize: vertical;
+    outline: none;
+    transition: border-color .3s;
+}
+
+
+.input-group:nth-of-type(3) {
+    grid-column: 1 / -1;
+}
+
+.input-group {
+    position: relative;
+}
+
+
+.input-icon {
+    display: none;
+}
+
+.input-group input {
+    width: 100%;
+    height: 60px;
+    padding: 0 24px;
+    border: 1px solid #faf6ec;
+    font-family: inherit;
+    border-radius: 8px;
+    font-size: 16px;
+    color: #000;
+    outline: none;
+    transition: border-color .3s;
+}
+
+.contact-form textarea::placeholder,
+.input-group input::placeholder {
+    color: #8a8fa3;
+}
+
+.contact-form textarea:focus,
+.input-group input:focus {
+    border-color: #6d4aff;
+}
+
+
+.contact-form .btn {
+    grid-column: 1 / -1;
+    justify-self: start;      
+    margin-top: 20px;
+    padding: 12px 30px;      
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .3s ease;
+} 
+
+.contact-form .btn:hover {
+     transform: translateY(-5px);
+}
+
+
+.contact-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 55px;
+}
+
+.contact-icon {
+    font-size: 30px;
+    color: #8a8fa3;
+    width: 35px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.contact-description h3 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #faf6ec;
+    margin: 0 0 6px;
+}
+
+.contact-description h3 a {
+    color: #faf6ec;
+    text-decoration: none;
+    transition: all .4s ease;
+}
+
+.contact-description h3 a:hover {
+    color: #6d4aff;
+}
+
+.contact-description p {
+    font-size: 16px;
+    color: #aaa;
+    margin: 0;
+}

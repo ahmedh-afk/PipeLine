@@ -1,8 +1,8 @@
 -- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
 --
--- Host: localhost    Database: cmsdb
+-- Host: 127.0.0.1    Database: cmsdb
 -- ------------------------------------------------------
--- Server version	5.5.5-10.11.16-MariaDB
+-- Server version	8.0.46
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -23,18 +23,28 @@ DROP TABLE IF EXISTS `jobs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `jobs` (
-  `job_id` int(11) NOT NULL AUTO_INCREMENT,
-  `employer_id` int(11) NOT NULL,
+  `job_id` int NOT NULL AUTO_INCREMENT,
+  `employer_id` int NOT NULL,
+  `company_name` varchar(150) NOT NULL DEFAULT '',
+  `company_about` text,
+  `company_web` varchar(150) DEFAULT NULL,
+  `company_email` varchar(100) DEFAULT NULL,
   `title` varchar(150) NOT NULL,
+  `sector` varchar(80) NOT NULL DEFAULT 'General',
   `description` text NOT NULL,
+  `skills_required` text,
+  `education_experience` text,
   `location` varchar(100) DEFAULT NULL,
+  `job_nature` enum('Full time','Part time','Remote') NOT NULL DEFAULT 'Full time',
+  `vacancy` int NOT NULL DEFAULT '1',
   `salary_range` varchar(50) DEFAULT NULL,
+  `deadline` date DEFAULT NULL,
   `status` enum('open','closed') DEFAULT 'open',
-  `posted_at` timestamp NULL DEFAULT current_timestamp(),
+  `posted_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`job_id`),
   KEY `employer_id` (`employer_id`),
   CONSTRAINT `jobs_ibfk_1` FOREIGN KEY (`employer_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -43,7 +53,6 @@ CREATE TABLE `jobs` (
 
 LOCK TABLES `jobs` WRITE;
 /*!40000 ALTER TABLE `jobs` DISABLE KEYS */;
-INSERT INTO `jobs` VALUES (5,2,'Junior PHP Developer','Build and maintain backend features for a small hiring platform. \nGreat for students.','remote','5000-8000','open','2026-11-26 03:07:43');
 /*!40000 ALTER TABLE `jobs` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -56,4 +65,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-27 13:45:00
+-- Dump completed on 2026-12-03 20:12:25

@@ -1,5 +1,6 @@
 <?php
 include("DBConnection.php");
+require("auth.php");
 $msg="";
 
     if($_SERVER["REQUEST_METHOD"]=="POST"){
@@ -11,10 +12,12 @@ $msg="";
         $confirmPassword = $_POST["confirmPassword"] ?? "";
         $account_type = trim($_POST["accountType"] ?? "");
 
-    if(empty($firstName)){
-        $msg="Enter The Name";
-    }elseif(empty($lastName)){
-        $msg="Enter Your Last Name";
+    if($account_type == "seeker"){
+        if(empty($firstName)){
+            $msg="Enter The Name";
+        }elseif(empty($lastName)){
+            $msg="Enter Your Last Name";
+        }
     }elseif(empty($username)){
         $msg="Enter Your Username";
     }elseif(empty($password)){
@@ -36,10 +39,16 @@ $msg="";
             $sqlstamnt = $conn->prepare("INSERT INTO users 
                                 (first_name, last_name, username, email, password_hash, account_type) 
                                         VALUES (?, ?, ?, ?, ?, ?)");
-            $sqlstamnt->bind_param("ssssss", $firstName, $lastName, $username, $email, $hash, $account_type);
+            $sqlstamnt->bind_param("ssssss", $firstName, $lastName, $username,
+                                     $email, $hash, $account_type);
             $sqlstamnt->execute();
+            $msg = "Registered Successfully";
+            if (!isset($_POST["ajax"])) {
+                echo "<p>" . htmlspecialchars($msg, ENT_QUOTES, "UTF-8") . "</p>";
+                echo '<script>setTimeout(function(){ window.location.href = "login.php"; }, 1500);</script>';
+                exit;
+            }
             
-            $msg="Registered Successfully";
         }catch (mysqli_sql_exception $e) {
             if ($e->getCode() == 1062) {
                 if(str_contains($e->getMessage(), "email")){
@@ -52,8 +61,11 @@ $msg="";
             }
         }
     }
+    if (isset($_POST["ajax"])){
+        echo $msg;
+        exit;
+    }
 }          
-
 mysqli_close($conn);
 ?>
 <!DOCTYPE html>
@@ -66,8 +78,8 @@ mysqli_close($conn);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous"
      referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="./main.css">
-    <link rel="stylesheet" href="./sign-up.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/sign-up.css">
 </head>
 <body>
      <header class="header">
@@ -77,7 +89,7 @@ mysqli_close($conn);
                 <div class="col">
              <div class="logo">
             <span class="icon">
-                <img src="./Images/logo.png" alt="">
+                <img src="../images/logo.png" alt="">
             </span>
             <div class="text-logo">
                 <h1>PipleLine</h1>
@@ -88,14 +100,16 @@ mysqli_close($conn);
         <div class="col">
             <ul class="nav">
                 <li><a href="./index.php">Home</a></li>
-                <li class="about-page"> <a href="./About.html">About</a></li>
-                <li> <a href="">Find a Job</a></li>
-                <li> <a href="">Contact</a></li>
+                <li class="about-page"> <a href="./About.php">About</a></li>
+                <li> <a href="./find-a-job.php">Find a Job</a></li>
+                <li> <a href="./contact.php">Contact</a></li>
             </ul>
             </div>
             <div class="col">
                 <a class="btn" href="./login.php">Sign in</a>
-                <a class="btn" href="">Post a Job</a>
+                <?php if(!loggedIn()){ ?>
+                <a class="btn" href="./login.php">Post a Job</a>
+                <?php }?>    
             </div>
             </div>
         </div>
@@ -107,18 +121,18 @@ mysqli_close($conn);
             <div class="col">
                 <h2 class="Register-title">Take the next step in your career</h2>
                 <div class="Register-card">
-                    <form action="" class="Sign" method="post">
+                    <form action="" class="Sign" id="myForm">
                         <div class="account-type">
     <span class="account-type-title">Account type</span>
     <div class="account-options">
         <label class="type-option">
-            <input type="radio" name="accountType" value="seeker" required checked>
+            <input type="radio" name="accountType" value="seeker" required checked id="seekerOption">
             <span class="type-box">
                 <i class="fa-regular fa-user"></i> Seeker
             </span>
         </label>
         <label class="type-option">
-            <input type="radio" name="accountType" value="employer">
+            <input type="radio" name="accountType" value="employer" id="employerOption">
             <span class="type-box">
                 <i class="fa-regular fa-building"></i> Employer
             </span>
@@ -126,17 +140,15 @@ mysqli_close($conn);
     </div>
 </div>
     <div class="input-group">
-        <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+        <span class="input-icon"><i class="fa-solid fa-user" id="firstNameIcon"></i></span>
         <input type="text" class="text" id="firstName" name="firstName"
-               placeholder="First Name" autocomplete="given-name" required>
+               placeholder="First Name" autocomplete="given-name" >
     </div>
-
     <div class="input-group">
-        <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+        <span class="input-icon"><i class="fa-solid fa-user" id="lastNameIcon"></i></span>
         <input type="text" class="text" id="lastName" name="lastName"
-               placeholder="Last Name" autocomplete="family-name" required>
+               placeholder="Last Name" autocomplete="family-name">
     </div>
-
     <div class="input-group">
         <span class="input-icon"><i class="fa-solid fa-at"></i></span>
         <input type="text" class="text" id="username" name="username"
@@ -160,10 +172,10 @@ mysqli_close($conn);
         <input type="password" class="text" id="confirmPassword" name="confirmPassword"
                placeholder="Confirm Password" autocomplete="new-password" required>
     </div>
-    <?php 
-        if(!empty($msg)){
-            echo $msg;
-        } 
+   <?php
+        if (!empty($msg)) {
+            echo '<span style="color: red;">' . htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') . '</span>';
+        }
     ?>
     <button type="submit" class="btn-Register">Create Account</button>
 </form>
@@ -251,7 +263,7 @@ mysqli_close($conn);
             <div class="row">
                 <div class="col">
                     <span class="logo-img">
-                        <img src="./images/logo.png" alt="">
+                        <img src="../images/logo.png" alt="">
                     </span>
                 </div>
                 <div class="col">
@@ -294,5 +306,73 @@ mysqli_close($conn);
             </div>
         </div>
     </Footer>
+    <script>
+        const myForm=document.getElementById("myForm");
+
+        myForm.addEventListener("submit", async function(event){
+            event.preventDefault();
+
+            const formData= new FormData(this);
+            if (formData.get("password") !== formData.get("confirmPassword")) {
+                alert("Passwords do not match.");
+                return;
+            }
+            const searchParams = new URLSearchParams(formData);
+            searchParams.append("ajax", "1");
+            const submitBtn = myForm.querySelector(".btn-Register");
+            submitBtn.disabled = true;
+
+            try{
+                const response= await fetch("sign-up.php",{
+                    method:"POST",
+                    body:searchParams
+                });
+                if(!response.ok){
+                    throw new Error(`Server Error: ${response.status}`);
+                }
+                const text = await response.text();
+                console.log(text);
+                if (text.trim().toLowerCase() === "Registered Successfully") {
+                    alert("Account created successfully!");
+                    window.location.href = "login.php";
+                } else {
+                    alert(text);
+                }
+            }catch(error){
+                console.error(error);
+                alert("Something went wrong. Please try again.");
+            }finally{
+                submitBtn.disabled = false;
+            }
+        });
+   
+
+        const firstnameInput = document.getElementById("firstName");
+        const lastnameInput = document.getElementById("lastName");
+        const seekerOption = document.getElementById("seekerOption");
+        const employerOption = document.getElementById("employerOption");
+        const firstNameIcon = document.getElementById("firstNameIcon");
+        const lastNameIcon = document.getElementById("lastNameIcon");   
+
+        seekerOption.addEventListener("click", ()=> {
+            seekerOption.classList.add("selected");
+            employerOption.classList.remove("selected");
+            firstnameInput.style.display = "block";
+            lastnameInput.style.display = "block";
+            firstNameIcon.style.display = "block";
+            lastNameIcon.style.display = "block";
+            
+        });
+
+        employerOption.addEventListener("click", ()=> {
+            employerOption.classList.add("selected");
+            seekerOption.classList.remove("selected");
+            firstnameInput.style.display = "none";
+            lastnameInput.style.display = "none"; 
+            firstNameIcon.style.display = "none";
+           lastNameIcon.style.display = "none";
+
+        });
+    </script>  
 </body>
 </html>

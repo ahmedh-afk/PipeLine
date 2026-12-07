@@ -321,7 +321,7 @@ body{
 
 .upload-cv{
     padding: 70px 0;
-    background-image: url(../img/cv_bg.avif);
+    background-image: url(../images/cv_bg.avif);
     height: 450px;
     background-repeat: no-repeat;
     background-position: center;
@@ -738,4 +738,299 @@ overflow: hidden;
 
 .end .col .icon-bttn4:hover{
     color: #1b303a;
+}
+
+/* Modal Styling */
+.pl-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #1f2123   =;
+  color: #faf6ec;
+  border: 1px solid #36393d;
+  border-radius: 16px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.22s ease;
+  font-family: 'Open Sans', Arial, sans-serif;
+}
+.pl-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 11, 12, 0.8);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.pl-modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.pl-modal-overlay.is-open .pl-modal {
+  transform: translateY(0) scale(1);
+}
+.pl-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem;
+  background: #282b2e;
+  border-bottom: 1px solid #36393d;
+}
+.pl-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pl-accent-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #6d4aff;
+  box-shadow: 0 0 10px #6d4aff;
+}
+
+.pl-modal-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #faf6ec;
+}
+
+.pl-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #aaa89f;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.pl-close-btn:hover {
+  background: rgba(109, 74, 255, 0.14);
+  border-color: rgba(109, 74, 255, 0.4);
+  color: #faf6ec;
+}
+.pl-status-msg {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.pl-modal-body {
+  padding: 1.5rem 1.4rem 1.35rem;
+}
+
+.pl-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 210px;
+  padding: 1.75rem 1.25rem;
+  background: #141516;
+  border: 2px dashed #6d4aff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.pl-dropzone:hover,
+.pl-dropzone.is-dragover {
+  background: rgba(109, 74, 255, 0.14);
+  border-color: #8366ff;
+}
+
+.pl-dropzone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.9rem;
+  border-radius: 12px;
+  background: rgba(109, 74, 255, 0.14);
+  color: #8366ff;
+}
+
+.pl-dropzone-text {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #faf6ec;
+}
+
+.pl-link-text {
+  color: #8366ff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pl-dropzone-subtext {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #aaa89f;
+}
+
+/* Selected File Preview */
+.pl-file-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  background: #282b2e;
+  border: 1px solid #36393d;
+  border-radius: 10px;
+}
+
+.pl-file-preview[hidden] {
+  display: none;
+}
+
+.pl-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.pl-file-badge {
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  background: #6d4aff;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pl-file-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pl-file-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #faf6ec;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pl-file-size {
+  font-size: 0.76rem;
+  color: #aaa89f;
+}
+
+.pl-remove-btn {
+  border: none;
+  background: transparent;
+  color: #f87171;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+}
+
+.pl-remove-btn:hover {
+  text-decoration: underline;
+}
+
+/* Status Messages */
+.pl-status-msg {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pl-status-msg.is-error {
+  color: #f87171;
+}
+
+.pl-status-msg.is-success {
+  color: #34d399;
+}
+
+/* Footer & Buttons */
+.pl-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.pl-btn {
+  padding: 0.62rem 1.15rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Open Sans', Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.pl-btn-ghost {
+  background: transparent;
+  border: 1px solid #36393d;
+  color: #aaa89f;
+}
+
+.pl-btn-ghost:hover {
+  border-color: #aaa89f;
+  color: #faf6ec;
+}
+
+.pl-btn-primary {
+  background: #6d4aff;
+  border: 1px solid #6d4aff;
+  color: #ffffff;
+}
+
+.pl-btn-primary:hover:not(:disabled) {
+  background: #8366ff;
+  border-color: #8366ff;
+}
+
+.pl-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ---- Job search / filter feedback (used by index.php + find-a-job.php) ---- */
+.is-hidden{
+    display: none !important;
+}
+.results-info{
+    color: #faf6ec;
+    opacity: .75;
+    font-size: 15px;
+    margin: 0 0 15px 0;
+}
+.no-results{
+    text-align: center;
+    color: #faf6ec;
+    padding: 40px 20px;
+}
+.no-results p{
+    font-size: 18px;
+    margin-bottom: 20px;
 }

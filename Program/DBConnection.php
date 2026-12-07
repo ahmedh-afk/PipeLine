@@ -13,5 +13,6 @@
                             $db_name);
     }catch(mysqli_sql_exception $e){
         echo"Connection failed <br>";
+        exit;
     }
 ?>

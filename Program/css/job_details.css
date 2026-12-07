@@ -1,0 +1,164 @@
+@import url(../css/main.css);
+@import url(../css/about.css);
+
+.Details{
+    padding: 70px 0;
+}
+
+.Details .container{
+    width: 90%;
+}
+
+.Details .row {
+  display: flex;
+  gap: 16px;
+}
+
+.Details .col1{
+    padding: 0 10px;
+     flex: 3;
+    
+} 
+
+.Details .col2 {
+     flex: 1;
+ }
+ 
+.Details .col2 .container{
+    width: 95%;
+    margin: 0;
+}
+
+.Details .job-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 6px;
+    padding: 20px;
+    margin-left: 35px;
+    transition: all .3s ease;
+}
+
+.Details .job-card:hover{
+    background: #1f2123;
+    box-shadow: 0 10px 40px rgba(0,0,0,.25);
+}
+
+.Details .job-items{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.Details .icon-company{
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+}
+
+.Details .icon-company img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.Details .discription a{
+    text-decoration: none;
+}
+
+.Details .discription h4{
+    font-size: 28px;
+    font-weight: 500;
+    color: #faf6ec;
+    margin-bottom: 10px;
+    transition: all .3s ease;
+}
+
+.Details .discription h4:hover{
+     color: #6d4aff;
+}
+
+.Details .discription ul{
+    list-style: none;
+    display: flex;
+    gap: 60px;
+    color: #aaa;
+    font-size: 17px;
+}
+
+.Details .discription ul i{
+    color: #aaa;
+}
+
+.Details .btn-time{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    color: #aaa;
+}
+
+.Details .small-section-tittle h4{
+    color: #faf6ec;
+    font-size: 28px;
+    font-weight: 500;
+    margin: 30px 0 15px;
+}
+
+.Details .Job-Description p,
+.Details .post-details2 li{
+    color: #aaa89f;
+    line-height: 1.8;
+}
+
+.Details .post-details2 ul{
+    padding-left: 20px;
+}
+
+.Details .post-details3 ul li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #faf6ec;
+}
+
+.Details .post-details3{
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid #1f2123;
+}
+
+.Details .col2 .post-details3 .apply-btn2 .btn:hover{
+   transform: translateY(-5px);
+}
+
+.Details .post-details4 span{
+    color: #aaa;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.Details .post-details4 p{
+    color: #aaa89f;
+    font-weight: 700;
+    font-size: 18px;
+    padding:20px 0 ;
+}
+
+.Details .post-details4 ul li {
+    font-weight: 700;
+    font-size: 18px;
+    color: #faf6ec;
+    list-style: none;
+    padding: 10px 0;
+}
+
+.Details .post-details4 .Contact-span{
+    color: #aaa;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 16px;
+    padding-left: 10px;
+}

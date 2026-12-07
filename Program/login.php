@@ -1,6 +1,7 @@
 <?php
     session_start();
     include("DBConnection.php"); 
+    require("auth.php");
     $msg="";
 
     if($_SERVER["REQUEST_METHOD"]=="POST"){
@@ -21,6 +22,7 @@
             if($row && password_verify($password,$row["password_hash"])){
                 $_SESSION["user_id"]=$row["user_id"];
                 $_SESSION["account_type"]=$row["account_type"];
+                $_SESSION["username"] = $row["username"];
                 header("Location: index.php");
                 exit;
             }else{
@@ -41,8 +43,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous"
      referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="./main.css">
-    <link rel="stylesheet" href="./sign-in.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/sign-in.css">
 </head>
 <body>
      <header class="header">
@@ -63,14 +65,16 @@
         <div class="col">
             <ul class="nav">
                 <li><a href="./index.php">Home</a></li>
-                <li class="about-page"> <a href="./About.html">About</a></li>
-                <li> <a href="">Find a Job</a></li>
+                <li class="about-page"> <a href="./About.php">About</a></li>
+                <li> <a href="./find-a-job.php">Find a Job</a></li>
                 <li> <a href="">Contact</a></li>
             </ul>
             </div>
             <div class="col">
+                <?php if(!loggedIn()){ ?>
                 <a class="btn" href="./login.php">Sign in</a>
-                <a class="btn" href="">Post a Job</a>
+                <a class="btn" href="./Post-a-job.php">Post a Job</a>
+                <?php }else{ header("Location: index.php");} ?>
             </div>
             </div>
         </div>

@@ -1,0 +1,100 @@
+@import url(main.css);
+@import url(about.css);
+@import url(find-a-job.css);
+
+
+.Recent-jobs .discription .name{
+    font-size: 28px;
+    font-weight: 500;
+    color: #faf6ec;
+    margin-bottom: 10px;
+    transition: all .3s ease;
+}
+
+.Recent-jobs .discription .name:hover{
+     color: #6d4aff;
+}
+
+.Recent-jobs .job-card .discription .cvbtn {
+    margin: 10px 5px;
+    background-color: #6d4aff;
+    border-color: #6d4aff;
+    color: #ffffff;
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Open Sans', arial;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.Recent-jobs .job-card .discription .cvbtn:hover{
+    background-color: #808080;
+    border-color: #808080;
+    cursor: pointer;
+     transform: translateY(-5px);
+}
+
+.Recent-jobs .job-card .btn-Status .accbtn {
+    margin: 10px 5px;
+    background-color: #6d4aff;
+    border-color: #6d4aff;
+    color: #ffffff;
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Open Sans', arial;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.Recent-jobs .job-card .btn-Status .decbtn {
+    margin: 10px 5px;
+    background-color: #6d4aff;
+    border-color: #6d4aff;
+    color: #ffffff;
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Open Sans', arial;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.Recent-jobs .job-card .btn-Status .accbtn:hover{
+    background-color: #15a326;
+    border-color: #15a326;
+    cursor: pointer;
+     transform: translateY(-5px);
+}
+
+.Recent-jobs .job-card .btn-Status .decbtn:hover{
+    background-color: #ff564a;
+    border-color: #ff564a;
+    cursor: pointer;
+     transform: translateY(-5px);
+}
+
+/* Status label + locked buttons */
+.Recent-jobs .job-card .btn-Status .app-status-label {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #fff;
+}
+.app-status-label.status-pending  { background: #f0a500; }
+.app-status-label.status-accepted { background: #15a326; }
+.app-status-label.status-rejected { background: #ff564a; }
+.Recent-jobs .job-card .btn-Status .status-action-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
